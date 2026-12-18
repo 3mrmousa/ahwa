@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------- */
+/*  THE DESIGN SYSTEM.                                                       */
+/*  Six colours and two font pairings. Change them here, not in components.  */
+/* ------------------------------------------------------------------------- */
+
+@theme {
+  --color-ink: #100d0b;
+  --color-coal: #1a1613;
+  --color-sand: #efe3cb;
+  --color-sand-dim: #b7a98f;
+  --color-brass: #c9a24b;
+  --color-oxblood: #7a2e2e;
+  --color-teal: #1f4744;
+
+  /* Arabic pairing by default. The English pairing is swapped in below. */
+  --font-display: var(--font-lalezar);
+  --font-body: var(--font-plex-arabic);
+
+  --radius-card: 1.25rem;
+
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* The whole site re-skins when the language changes. */
+html[lang="en"] {
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-space-grotesk);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-sand);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+  }
+
+  /* Arabic display type needs more air than the Latin face. */
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3 {
+    line-height: 1.28;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* A faint woven texture, drawn with CSS only. */
+  .weave {
+    background-image: linear-gradient(
+        45deg,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 25%,
+        transparent 25%,
+        transparent 50%,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 50%,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 75%,
+        transparent 75%
+      ),
+      linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 25%,
+        transparent 25%,
+        transparent 50%,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 50%,
+        color-mix(in srgb, var(--color-sand) 4%, transparent) 75%,
+        transparent 75%
+      );
+    background-size: 22px 22px;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* The dotted line between a dish and its price. */
+  .leader {
+    border-bottom: 1px dotted color-mix(in srgb, var(--color-sand) 30%, transparent);
+  }
+
+  .brass-frame {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brass) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
