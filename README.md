@@ -4,7 +4,7 @@ A bilingual (Arabic first, English second) website template for a downtown Cairo
 
 Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP** (`@gsap/react`), **Lenis**, **Radix UI** (accordion), **Embla** carousel and **lucide-react** icons.
 
-- **Live demo:** _filled in after the first deploy_
+- **Live demo:** https://ahwa-seven.vercel.app
 - **Pages:** الرئيسية · المنيو · الحكاية · الصور · زورونا
 - **License:** MIT (see `LICENSE`)
 
